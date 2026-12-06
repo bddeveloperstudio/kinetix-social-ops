@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix Social Ops — BD developer studio.com</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-elevated: #192338;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --grad-vibrant: linear-gradient(135deg, #7c3aed, #06b6d4, #ec4899);
+      --accent-cyan: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.12), transparent 42%);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .ops-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ops-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ops-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: var(--grad-vibrant);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ops-studio {
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+    }
+
+    .ops-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    .ops-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .ops-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .ops-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .ops-gate.active { display: flex; }
+
+    .ops-gate-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .field { margin: 10px 0; }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--grad-vibrant);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .full { width: 100%; }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .switch-row input { width: auto; }
+
+    .status-pill {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-cyan);
+      font-size: 0.84rem;
+    }
+
+    .ops-toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-cyan);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .ops-toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Admin Control Gate -->
+  <div id="opsGate" class="ops-gate active" role="dialog" aria-modal="true">
+    <div class="ops-gate-box">
+      <div class="ops-badge">OPS CONSOLE • AUTHORIZED ONLY</div>
+      <h2 style="margin-top:10px;">Admin Control Gate</h2>
+      <p class="muted">BD developer studio.com • অ্যাডমিন প্যানেলে প্রবেশ করতে শক্তিশালী পাসওয়ার্ড দিন।</p>
+
+      <div class="field">
+        <label for="adminCodeInput">Admin Password / Key</label>
+        <input id="adminCodeInput" type="password" maxlength="80" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" onkeydown="if(event.key==='Enter') unlockAdminPanel()" />
+      </div>
+
+      <button type="button" class="btn-primary full" onclick="unlockAdminPanel()">Unlock Panel</button>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <header class="ops-topbar">
+    <div class="ops-brand">
+      <span class="ops-title">Kinetix Social Ops</span>
+      <span class="ops-studio">BD developer studio.com</span>
+      <span class="ops-badge">Admin Only</span>
+    </div>
+    <button type="button" class="btn-secondary" onclick="lockAdminPanel()">Lock Panel</button>
+  </header>
+
+  <main id="opsWorkspace" class="ops-wrap">
+
+    <!-- 1. 24h User Ban & Security Lockdown Control -->
+    <section class="ops-card">
+      <h3>২৪ ঘণ্টার ব্লক ও সিকিউরিটি লকডাউন কন্ট্রোল</h3>
+      <p class="muted">খারাপ কথায় ২৪ ঘণ্টার অটো ব্লক রিসেট করতে পারেন অথবা অননুমোদিত চেষ্টার জন্য ২৪ ঘণ্টার প্রাইভেট লকডাউন চালু/বন্ধ করতে পারেন।</p>
+      <div class="field">
+        <label for="lockdownReasonInput">লকডাউনের কারণ (ঐচ্ছিক)</label>
+        <input id="lockdownReasonInput" type="text" maxlength="160" placeholder="যেমন: সন্দেহজনক প্রবেশ বা নিয়ম ভঙ্গের চেষ্টা" />
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn-secondary" onclick="clearUserBan24h()">Clear 24h User Ban</button>
+        <button type="button" class="btn-primary" onclick="triggerLockdown24h()">Activate 24h Lockdown</button>
+        <button type="button" class="btn-secondary" onclick="clearLockdown24h()">Lift Lockdown</button>
+      </div>
+      <div id="securityStatusBox" class="status-pill">Security Status লোড হচ্ছে...</div>
+    </section>
+
+    <!-- 2. Video Call Module Toggle (OFF by default) -->
+    <section class="ops-card">
+      <h3>ভিডিও কল মডিউল (ডিফল্ট: OFF)</h3>
+      <p class="muted">সাধারণ ইউজাররা এটি দেখে না; এখান থেকে প্রয়োজনমতো ON বা OFF করতে পারবেন।</p>
+      <label class="switch-row">
+        <input id="videoCallToggle" type="checkbox" onchange="toggleVideoCallModule(this.checked)" />
+        <span>Enable Video Call Module (Future Feature)</span>
+      </label>
+      <div id="videoCallStatusText" class="status-pill">Video Call Module Status: OFF BY DEFAULT</div>
+    </section>
+
+    <!-- 3. Company Ads & Platform Language -->
+    <section class="ops-card">
+      <h3>কোম্পানির অ্যাড ও ভাষা সেটিংস</h3>
+      <div class="field">
+        <label for="opsLangSelect">Platform Language</label>
+        <select id="opsLangSelect" onchange="savePlatformSettings()">
+          <option value="bn">বাংলা</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ar">العربية</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="companyAdTitle">কোম্পানির অ্যাড শিরোনাম</label>
+        <input id="companyAdTitle" type="text" maxlength="100" placeholder="BD developer studio.com" />
+      </div>
+      <div class="field">
+        <label for="companyAdBody">কোম্পানির অ্যাড বার্তা</label>
+        <textarea id="companyAdBody" maxlength="240" placeholder="নিরাপদ, হালকা ও নিয়ন্ত্রিত সোশ্যাল নেটওয়ার্ক"></textarea>
+      </div>
+      <button type="button" class="btn-primary" onclick="savePlatformSettings()">Save Settings</button>
+    </section>
+
+    <!-- 4. Change Strong Admin Password Inside Panel -->
+    <section class="ops-card">
+      <h3>অ্যাডমিন শক্তিশালী পাসওয়ার্ড পরিবর্তন</h3>
+      <p class="muted">অ্যাডমিন প্যানেলের ভেতর থেকেই বর্তমান পাসওয়ার্ড যাচাই করে নতুন শক্তিশালী পাসওয়ার্ড সেট করুন (কমপক্ষে ৮ অক্ষর)।</p>
+      <div class="field">
+        <label for="currentAdminPassInput">Current Password</label>
+        <input id="currentAdminPassInput" type="password" maxlength="80" placeholder="বর্তমান পাসওয়ার্ড দিন" />
+      </div>
+      <div class="field">
+        <label for="newAdminPassInput">New Strong Password</label>
+        <input id="newAdminPassInput" type="password" maxlength="80" placeholder="নতুন শক্তিশালী পাসওয়ার্ড দিন (৮+ অক্ষর)" />
+      </div>
+      <div class="field">
+        <label for="confirmAdminPassInput">Confirm New Password</label>
+        <input id="confirmAdminPassInput" type="password" maxlength="80" placeholder="নতুন পাসওয়ার্ড আবার দিন" />
+      </div>
+      <button type="button" class="btn-primary" onclick="updateStrongAdminPassword()">Update Password</button>
+    </section>
+
+  </main>
+
+  <div id="opsToast" class="ops-toast"></div>
+
+  <script src="admin.js"></script>
+  <script type="module" src="firebase.js"></script>
+</body>
+</html>
