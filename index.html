@@ -1,476 +1,184 @@
 <!DOCTYPE html>
-<html lang="bn" dir="ltr">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinetix Social Ops — BD developer studio.com</title>
+  <title>Kinetix Social Ops</title>
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-elevated: #192338;
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --accent-one: #7c3aed;
-      --accent-two: #06b6d4;
-      --accent-three: #ec4899;
-      --card-radius: 16px;
-      --grad-vibrant: linear-gradient(135deg, var(--accent-one), var(--accent-two), var(--accent-three));
+      --bg: #090d16;
+      --card: #111827;
+      --elev: #1b253b;
+      --txt: #f8fafc;
+      --mut: #94a3b8;
+      --bdr: rgba(148, 163, 184, 0.16);
+      --grad: linear-gradient(135deg, #7c3aed, #06b6d4, #ec4899);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent-one) 22%, transparent), transparent 36%),
-        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent-two) 18%, transparent), transparent 38%),
-        radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--accent-three) 16%, transparent), transparent 42%);
-      color: var(--text-primary);
+      font-family: "Hind Siliguri", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
       min-height: 100vh;
+      padding: 14px;
     }
-
-    .hidden { display: none !important; }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
-      margin-top: 6px;
-    }
-
-    .ops-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .topbar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px;
-      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .ops-brand {
-      display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
-
-    .ops-title {
-      font-weight: 800;
+    .title {
+      font-weight: 700;
       font-size: 1.05rem;
-      background: var(--grad-vibrant);
+      background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    .ops-studio {
-      font-size: 0.76rem;
-      color: var(--accent-two);
+    .sub { font-size: 0.76rem; color: #06b6d4; }
+    .mut { font-size: 0.82rem; color: var(--mut); line-height: 1.45; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-
-    .ops-badge {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--accent-one) 20%, transparent);
-      color: #e2e8f0;
-      border: 1px solid color-mix(in srgb, var(--accent-two) 45%, transparent);
-    }
-
-    .ops-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 18px;
-    }
-
-    body[data-layout="compact"] .ops-wrap {
-      max-width: 680px;
-      padding: 12px;
-    }
-
-    body[data-layout="wide"] .ops-wrap {
-      max-width: 1120px;
-    }
-
-    .ops-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    body[data-layout="compact"] .ops-card {
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .ops-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(5, 8, 15, 0.92);
-      backdrop-filter: blur(8px);
-    }
-
-    .ops-gate.active { display: flex; }
-
-    .ops-gate-box {
+    .card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .field { margin-top: 10px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--mut); margin-bottom: 4px; }
+    input, textarea {
       width: 100%;
-      max-width: 420px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      padding: 20px;
-    }
-
-    .field { margin: 10px 0; }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--txt);
+      border: 1px solid var(--bdr);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-family: inherit;
       font-size: 0.9rem;
     }
-
-    input[type="color"] {
-      height: 40px;
-      padding: 4px;
+    textarea { min-height: 70px; resize: vertical; }
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.88rem;
       cursor: pointer;
     }
-
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    button {
-      font-family: inherit;
+    .chk input { width: auto; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
       border: none;
       border-radius: 10px;
       padding: 9px 14px;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-
-    .btn-primary {
-      background: var(--grad-vibrant);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .full { width: 100%; }
-
-    .row-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .btn-p { background: var(--grad); color: #ffffff; }
+    .btn-s { background: var(--elev); color: var(--txt); border: 1px solid var(--bdr); }
+    .status {
       margin-top: 10px;
-    }
-
-    .switch-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-
-    .switch-row input { width: auto; }
-
-    .status-pill {
-      margin-top: 10px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--accent-two);
-      font-size: 0.84rem;
+      background: var(--elev);
+      font-size: 0.82rem;
     }
-
-    .list-stack {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .item-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
-    }
-
-    .ops-toast {
+    .toast {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 80;
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--accent-two);
-      padding: 9px 15px;
+      background: var(--elev);
+      color: var(--txt);
+      border: 1px solid #06b6d4;
+      padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: none;
     }
-
-    .ops-toast.show { display: block; }
+    .toast.show { display: block; }
   </style>
 </head>
-<body data-layout="standard">
-
-  <div id="opsGate" class="ops-gate active" role="dialog" aria-modal="true">
-    <div class="ops-gate-box">
-      <div class="ops-badge">OPS CONSOLE • AUTHORIZED ONLY</div>
-      <h2 style="margin-top:10px;">Admin Control Gate</h2>
-      <p class="muted" id="gateCompanyLabel">BD developer studio.com • অ্যাডমিন প্যানেলে প্রবেশ করতে শক্তিশালী পাসওয়ার্ড দিন।</p>
-
-      <div class="field">
-        <label for="adminCodeInput">Admin Password / Key</label>
-        <input id="adminCodeInput" type="password" maxlength="80" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" onkeydown="if(event.key==='Enter') unlockAdminPanel()" />
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="title">Kinetix Social Ops</div>
+        <div class="sub" id="opsBrandSub">BD developer studio.com</div>
       </div>
+      <button type="button" class="btn btn-s" onclick="resetDefaults()">Reset Defaults</button>
+    </header>
 
-      <button type="button" class="btn-primary full" onclick="unlockAdminPanel()">Unlock Panel</button>
-    </div>
+    <section class="card">
+      <h3>ওয়েবসাইট লকডাউন ও আপডেট বার্তা</h3>
+      <p class="mut">আপডেটের সময় লকডাউন চালু করলে ভিজিটর ঢুকতে চাইলে নিচের কারণ ও সময় দেখতে পাবে।</p>
+      <label class="chk">
+        <input type="checkbox" id="siteLockedCb" />
+        <span>ওয়েবসাইট লকডাউন চালু করুন</span>
+      </label>
+      <div class="field">
+        <label for="lockReasonInp">লকডাউনের কারণ / আপডেট বার্তা</label>
+        <textarea id="lockReasonInp" placeholder="যেমন: নতুন ফিচার ও সিকিউরিটি আপডেট চলছে।"></textarea>
+      </div>
+      <div class="field">
+        <label for="lockEtaInp">সম্ভাব্য সময়</label>
+        <input id="lockEtaInp" type="text" placeholder="যেমন: ১২ ঘণ্টা বা তার বেশি সময় লাগতে পারে।" />
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-p" onclick="saveOpsConfig()">Save Lockdown</button>
+      </div>
+      <div id="lockStatusBox" class="status">Lockdown: OFF</div>
+    </section>
+
+    <section class="card">
+      <h3>কোম্পানির নাম, লোকেশন ও ভিডিও সীমা</h3>
+      <p class="mut">লোকেশন ডিফল্টভাবে বন্ধ থাকবে; চাহিদা বাড়লে এখান থেকে চালু করবেন। ভিডিও এখন ১০ মিনিট, প্রয়োজনে ১ ঘণ্টা (৬০ মিনিট) চালু করতে পারবেন।</p>
+      <div class="field">
+        <label for="companyNameInp">কোম্পানির নাম</label>
+        <input id="companyNameInp" type="text" maxlength="90" placeholder="BD developer studio.com" />
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="locationEnabledCb" />
+        <span>লোকেশন অপশন চালু করুন (ডিফল্ট: OFF)</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="oneHourVideoCb" />
+        <span>১ ঘণ্টা ভিডিও সীমা চালু করুন (বন্ধ থাকলে ১০ মিনিট)</span>
+      </label>
+      <div class="row">
+        <button type="button" class="btn btn-p" onclick="saveOpsConfig()">Save Platform Settings</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>ভবিষ্যতের মনিটাইজেশন ও নিরাপদ পে-আউট কনফিগ</h3>
+      <p class="mut">ইনকাম শুরু হলে ভবিষ্যতে ব্যবহার করার জন্য রেডি কনফিগ। নিরাপত্তার স্বার্থে কোনো ব্যাংক নম্বর বা সিক্রেট কী এখানে রাখা হয় না।</p>
+      <label class="chk">
+        <input type="checkbox" id="payoutReadyCb" />
+        <span>Enable Future Payout Module (ইনকাম শুরু হলে চালু করবেন)</span>
+      </label>
+      <div class="field">
+        <label for="payoutMinInp">Minimum Payout Threshold</label>
+        <input id="payoutMinInp" type="text" maxlength="30" placeholder="যেমন: 500" />
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-p" onclick="saveOpsConfig()">Save Payout Config</button>
+      </div>
+      <div id="summaryBox" class="status">লোড হচ্ছে...</div>
+    </section>
   </div>
 
-  <header class="ops-topbar">
-    <div class="ops-brand">
-      <span class="ops-title">Kinetix Social Ops</span>
-      <span class="ops-studio" id="opsCompanyBrand">BD developer studio.com</span>
-      <span class="ops-badge">Admin Only</span>
-    </div>
-    <button type="button" class="btn-secondary" onclick="lockAdminPanel()">Lock Panel</button>
-  </header>
-
-  <main id="opsWorkspace" class="ops-wrap">
-
-    <!-- 1. Company Brand Name & Location Feature Toggle -->
-    <section class="ops-card">
-      <h3>কোম্পানির নাম ও লোকেশন অপশন কন্ট্রোল</h3>
-      <p class="muted">ভবিষ্যতে কোম্পানির নাম এখান থেকে পরিবর্তন করতে পারবেন। লোকেশন অপশন ডিফল্টভাবে <strong>OFF</strong> রাখা হয়েছে—চাহিদা বাড়লে এখান থেকে <strong>ON</strong> করতে পারবেন।</p>
-      <div class="field">
-        <label for="companyNameInput">কোম্পানির নাম (Company Name)</label>
-        <input id="companyNameInput" type="text" maxlength="90" placeholder="BD developer studio.com" />
-      </div>
-      <label class="switch-row">
-        <input id="locationFeatureToggle" type="checkbox" onchange="toggleLocationFeature(this.checked)" />
-        <span>Enable Location Option on Platform (ডিফল্ট: OFF)</span>
-      </label>
-      <div class="row-actions">
-        <button type="button" class="btn-primary" onclick="saveCompanyAndFeatureSettings()">Save Company & Location</button>
-      </div>
-      <div id="locationStatusBox" class="status-pill">Location Feature Status: OFF (ডিফল্ট বন্ধ)</div>
-    </section>
-
-    <!-- 2. 24h User Ban & Security Lockdown Control -->
-    <section class="ops-card">
-      <h3>২৪ ঘণ্টার ব্লক ও সিকিউরিটি লকডাউন কন্ট্রোল</h3>
-      <p class="muted">২৪ ঘণ্টার ইউজার ব্লক রিসেট করতে পারেন অথবা ২৪ ঘণ্টার প্রাইভেট লকডাউন চালু/বন্ধ করতে পারেন।</p>
-      <div class="field">
-        <label for="lockdownReasonInput">লকডাউনের কারণ (ঐচ্ছিক)</label>
-        <input id="lockdownReasonInput" type="text" maxlength="160" placeholder="যেমন: সন্দেহজনক প্রবেশ বা নিয়ম ভঙ্গের চেষ্টা" />
-      </div>
-      <div class="row-actions">
-        <button type="button" class="btn-secondary" onclick="clearUserBan24h()">Clear 24h User Ban</button>
-        <button type="button" class="btn-primary" onclick="triggerLockdown24h()">Activate 24h Lockdown</button>
-        <button type="button" class="btn-secondary" onclick="clearLockdown24h()">Lift Lockdown</button>
-      </div>
-      <div id="securityStatusBox" class="status-pill">Security Status লোড হচ্ছে...</div>
-    </section>
-
-    <!-- 3. Video Call Module Toggle (OFF by default) -->
-    <section class="ops-card">
-      <h3>ভিডিও কল মডিউল (ডিফল্ট: OFF)</h3>
-      <p class="muted">প্রয়োজনমতো এখান থেকে ON বা OFF করতে পারবেন।</p>
-      <label class="switch-row">
-        <input id="videoCallToggle" type="checkbox" onchange="toggleVideoCallModule(this.checked)" />
-        <span>Enable Video Call Module (Future Feature)</span>
-      </label>
-      <div id="videoCallStatusText" class="status-pill">Video Call Module Status: OFF BY DEFAULT</div>
-    </section>
-
-    <!-- 4. Google AdSense, Sponsored Ad & Language Settings -->
-    <section class="ops-card">
-      <h3>Google AdSense, কোম্পানির অ্যাড ও ভাষা সেটিংস</h3>
-      <p class="muted">অ্যাডের জায়গায় Google AdSense Client ID ও Slot ID বসাতে পারেন, অথবা কাস্টম অ্যাড রাখতে পারেন।</p>
-      <div class="field">
-        <label for="opsLangSelect">Platform Language</label>
-        <select id="opsLangSelect">
-          <option value="bn">বাংলা</option>
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="ar">العربية</option>
-          <option value="es">Español</option>
-          <option value="fr">Français</option>
-        </select>
-      </div>
-      <label class="switch-row">
-        <input id="adsenseEnabledToggle" type="checkbox" />
-        <span>Enable Google AdSense in Ad Slot</span>
-      </label>
-      <div class="grid-2">
-        <div class="field">
-          <label for="adsenseClientInput">AdSense Publisher / Client ID</label>
-          <input id="adsenseClientInput" type="text" maxlength="80" placeholder="ca-pub-XXXXXXXXXXXXXXXX" />
-        </div>
-        <div class="field">
-          <label for="adsenseSlotInput">AdSense Ad Slot ID</label>
-          <input id="adsenseSlotInput" type="text" maxlength="40" placeholder="1234567890" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="companyAdTitle">Fallback / কোম্পানির অ্যাড শিরোনাম</label>
-        <input id="companyAdTitle" type="text" maxlength="100" placeholder="BD developer studio.com" />
-      </div>
-      <div class="field">
-        <label for="companyAdBody">Fallback / কোম্পানির অ্যাড বার্তা</label>
-        <textarea id="companyAdBody" maxlength="240" placeholder="নিরাপদ, হালকা ও নিয়ন্ত্রিত সোশ্যাল নেটওয়ার্ক"></textarea>
-      </div>
-      <button type="button" class="btn-primary" onclick="savePlatformSettings()">Save Ad & Language Settings</button>
-    </section>
-
-    <!-- 5. Extra Links Manager -->
-    <section class="ops-card">
-      <h3>বাড়তি লিংক রাখার ব্যবস্থা (Custom Links)</h3>
-      <p class="muted">প্ল্যাটফর্মের জন্য প্রয়োজনীয় লিংক (ওয়েবসাইট, সাপোর্ট, নোটিস বা অফার লিংক) এখানে যোগ ও মুছে ফেলতে পারেন।</p>
-      <div class="grid-2">
-        <div class="field">
-          <label for="customLinkLabel">লিংকের নাম</label>
-          <input id="customLinkLabel" type="text" maxlength="50" placeholder="যেমন: BD developer studio.com" />
-        </div>
-        <div class="field">
-          <label for="customLinkUrl">লিংকের ঠিকানা (https://...)</label>
-          <input id="customLinkUrl" type="url" maxlength="240" placeholder="https://example.com" />
-        </div>
-      </div>
-      <button type="button" class="btn-primary" onclick="addCustomPlatformLink()">Add Link</button>
-      <div id="customLinksList" class="list-stack"></div>
-    </section>
-
-    <!-- 6. Users Directory & Recognition -->
-    <section class="ops-card">
-      <h3>ইউজার পরিচিতি ও তালিকা (Users Directory)</h3>
-      <p class="muted">Firestore-এর <code>users</code> কালেকশন থেকে ইউজারদের নাম, ইমেইল, UID, রোল ও ব্লক স্ট্যাটাস চিনতে পারবেন।</p>
-      <div class="row-actions">
-        <input id="userSearchInput" type="text" maxlength="80" placeholder="নাম, ইমেইল বা UID দিয়ে খুঁজুন..." oninput="renderUsersDirectory()" />
-        <button type="button" class="btn-secondary" onclick="loadUsersFromCloud()">Refresh Users</button>
-      </div>
-      <div id="usersListBox" class="list-stack">
-        <div class="item-box"><span>লগইন বা Refresh Users চাপলে ইউজার তালিকা লোড হবে।</span></div>
-      </div>
-    </section>
-
-    <!-- 7. Design, Color & Layout Customization -->
-    <section class="ops-card">
-      <h3>ডিজাইন, রঙ ও লেআউট পরিবর্তন</h3>
-      <p class="muted">অ্যাডমিন প্যানেল ও প্ল্যাটফর্মের রঙ, কার্ডের গোলাকার ভাব এবং লেআউট এখান থেকেই বদলাতে পারবেন।</p>
-      <div class="grid-2">
-        <div class="field">
-          <label for="themeColorOne">Primary Accent Color</label>
-          <input id="themeColorOne" type="color" value="#7c3aed" />
-        </div>
-        <div class="field">
-          <label for="themeColorTwo">Secondary Accent Color</label>
-          <input id="themeColorTwo" type="color" value="#06b6d4" />
-        </div>
-        <div class="field">
-          <label for="themeColorThree">Highlight Accent Color</label>
-          <input id="themeColorThree" type="color" value="#ec4899" />
-        </div>
-        <div class="field">
-          <label for="layoutModeSelect">Layout Mode</label>
-          <select id="layoutModeSelect">
-            <option value="standard">Standard Layout</option>
-            <option value="compact">Compact Layout</option>
-            <option value="wide">Wide Layout</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="cardRadiusSelect">Card Corner Style</label>
-        <select id="cardRadiusSelect">
-          <option value="16px">Smooth Rounded (16px)</option>
-          <option value="22px">Soft Pill Cards (22px)</option>
-          <option value="8px">Sharp Modern (8px)</option>
-        </select>
-      </div>
-      <div class="row-actions">
-        <button type="button" class="btn-primary" onclick="applyDesignAndLayout()">Apply Design & Layout</button>
-        <button type="button" class="btn-secondary" onclick="resetDesignAndLayout()">Reset Default Theme</button>
-      </div>
-    </section>
-
-    <!-- 8. Change Strong Admin Password Inside Panel -->
-    <section class="ops-card">
-      <h3>অ্যাডমিন শক্তিশালী পাসওয়ার্ড পরিবর্তন</h3>
-      <p class="muted">অ্যাডমিন প্যানেলের ভেতর থেকেই বর্তমান পাসওয়ার্ড যাচাই করে নতুন শক্তিশালী পাসওয়ার্ড সেট করুন (কমপক্ষে ৮ অক্ষর)।</p>
-      <div class="field">
-        <label for="currentAdminPassInput">Current Password</label>
-        <input id="currentAdminPassInput" type="password" maxlength="80" placeholder="বর্তমান পাসওয়ার্ড দিন" />
-      </div>
-      <div class="field">
-        <label for="newAdminPassInput">New Strong Password</label>
-        <input id="newAdminPassInput" type="password" maxlength="80" placeholder="নতুন শক্তিশালী পাসওয়ার্ড দিন (৮+ অক্ষর)" />
-      </div>
-      <div class="field">
-        <label for="confirmAdminPassInput">Confirm New Password</label>
-        <input id="confirmAdminPassInput" type="password" maxlength="80" placeholder="নতুন পাসওয়ার্ড আবার দিন" />
-      </div>
-      <button type="button" class="btn-primary" onclick="updateStrongAdminPassword()">Update Password</button>
-    </section>
-
-  </main>
-
-  <div id="opsToast" class="ops-toast"></div>
-
+  <div id="opsToast" class="toast"></div>
   <script src="admin.js"></script>
-  <script type="module" src="firebase.js"></script>
 </body>
 </html>
